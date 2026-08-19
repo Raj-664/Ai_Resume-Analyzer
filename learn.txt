@@ -1,0 +1,9 @@
+virtual enviroment
+
+pip install flask sqlalchemy pymysql openai pypdf2 python-docx 
+
+all project same packages
+
+1.step-- setup
+2.step-- database connection
+3.step-- 

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+    <h2>Resume Analysis History</h2>
+    <p>Review your previous resume analyses.</p>
+</div>
+
+{% if reports %}
+
+    {% for r in reports %}
+
+    <div class="history-card">
+
+        <div class="history-card-header">
+            <h3>Resume Preview</h3>
+        </div>
+
+        <p class="history-preview">{{ r.resume[:150] }}...</p>
+
+        <div class="history-body">
+
+            <div class="result-section">
+                <h4>Skills</h4>
+                <div class="chip-list">
+                {% for s in r.result.get("skills", []) %}
+                    <span class="chip chip-skill">{{ s }}</span>
+                {% endfor %}
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h4>Missing Skills</h4>
+                <div class="chip-list">
+                {% for s in r.result.get("missing_skills", []) %}
+                    <span class="chip chip-missing">{{ s }}</span>
+                {% endfor %}
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h4>Roadmap</h4>
+                <ul class="result-list">
+                    {% for s in r.result.get("roadmap", []) %}
+                        <li>{{ s }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="result-section">
+                <h4>Interview Questions</h4>
+                <ul class="result-list">
+                    {% for s in r.result.get("interview_questions", []) %}
+                        <li>{{ s }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        <h3>No resume analyses yet.</h3>
+        <p>Upload your first resume to get started.</p>
+        <a href="/dashboard" class="btn btn-primary">Analyze Resume</a>
+    </div>
+
+{% endif %}
+
+{% endblock %}

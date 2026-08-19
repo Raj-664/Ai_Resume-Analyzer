@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h2>Create Your Account</h2>
+        <p class="sub-text">
+            Start improving your resume with AI-powered career insights.
+        </p>
+
+        <form method="POST" data-validate="signup">
+
+            <div class="field">
+                <label for="signup-email">Email</label>
+                <input
+                    class="input"
+                    id="signup-email"
+                    type="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                >
+                <span class="field-error">Enter a valid email address.</span>
+            </div>
+
+            <div class="field">
+                <label for="signup-password">Password</label>
+                <div class="password-field">
+                    <input
+                        class="input"
+                        id="signup-password"
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        minlength="6"
+                        required
+                    >
+                    <button type="button" class="password-toggle" data-target="signup-password" aria-label="Show password">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <span class="field-hint">Use at least 6 characters</span>
+                <span class="field-error">Password must be at least 6 characters.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <span class="spinner"></span>
+                <span class="btn-label">Create Account</span>
+            </button>
+
+        </form>
+
+        <p class="switch-auth">
+            Already have an account? <a href="/login">Sign in</a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

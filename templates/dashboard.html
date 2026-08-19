@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+    <h2>Welcome back!</h2>
+    <p>Analyze your resume and discover your next career opportunity.</p>
+</div>
+
+<div class="card">
+
+    <div class="card-header">
+        <h3>Resume Analyzer</h3>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="field">
+            <label for="resume-text">Paste your resume</label>
+            <textarea
+                id="resume-text"
+                name="resume"
+                placeholder="Paste your resume (optional)"
+            ></textarea>
+        </div>
+
+        <div class="divider-text">OR</div>
+
+        <div class="upload-zone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <h4>Upload Your Resume</h4>
+            <p>Drag &amp; drop your resume here, or choose a file</p>
+
+            <span class="btn btn-primary">Choose File</span>
+            <input type="file" name="file">
+
+            <div class="upload-filename"></div>
+        </div>
+        <p class="field-hint" style="text-align:center;margin-top:var(--space-3);">PDF / DOCX supported</p>
+
+        <div class="field" style="margin-top:var(--space-5);">
+            <label for="target-role">What do you want to become?</label>
+            <input
+                class="input"
+                id="target-role"
+                type="text"
+                name="role"
+                placeholder="e.g. Backend Engineer"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+            <span class="spinner"></span>
+            <span class="btn-label">Analyze</span>
+        </button>
+
+    </form>
+
+</div>
+
+
+{% if result %}
+
+<div class="card">
+
+    {% if result.error %}
+
+        <div class="alert alert-error">
+            {{ result.error }}
+        </div>
+
+    {% else %}
+
+        <div class="result-section">
+            <h4>Skills</h4>
+            <div class="chip-list">
+            {% for s in result.get("skills", []) %}
+                <span class="chip chip-skill">{{ s }}</span>
+            {% endfor %}
+            </div>
+        </div>
+
+        <div class="result-section">
+            <h4>Missing Skills</h4>
+            <div class="chip-list">
+            {% for s in result.get("missing_skills", []) %}
+                <span class="chip chip-missing">{{ s }}</span>
+            {% endfor %}
+            </div>
+        </div>
+
+        <div class="result-section">
+            <h4>Roadmap</h4>
+            <ul class="result-list">
+            {% for s in result.get("roadmap", []) %}
+                <li>
+                    {% if s is mapping %}
+                        <strong>{{ s["title"] }}</strong>
+                        <span>{{ s["description"] }}</span>
+                    {% else %}
+                        {{ s }}
+                    {% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+
+        <div class="result-section">
+            <h4>Interview Questions</h4>
+            <ul class="result-list">
+            {% for q in result.get("interview_questions", []) %}
+                <li>
+                    {% if q is mapping %}
+                        <strong>{{ q["question"] }}</strong>
+                        <span>Topic: {{ q["topic"] }}</span>
+                    {% else %}
+                        {{ q }}
+                    {% endif %}
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}
