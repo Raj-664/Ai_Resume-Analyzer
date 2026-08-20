@@ -5,10 +5,13 @@ import os
 
 load_dotenv()
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CERT_PATH = os.path.join(BASE_DIR, "certificate", "isrgrootx1.pem")
+
 DATABASE_URL = (
     f"mysql+pymysql://{os.getenv('TIDB_USER')}:{os.getenv('TIDB_PASSWORD')}"
     f"@{os.getenv('TIDB_HOST')}:4000/test"
-    "?ssl_ca=D:/Project/Ai_Resume%20Analyzer/certificate/isrgrootx1.pem"
+    f"?ssl_ca={CERT_PATH}"
 )
 
 
