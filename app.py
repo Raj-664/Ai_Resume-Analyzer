@@ -6,8 +6,13 @@ import docx
 import json
 from ai import analyze_resume
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = "secret123"
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 Base.metadata.create_all(bind=engine)
 
@@ -193,4 +198,4 @@ def logout():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
